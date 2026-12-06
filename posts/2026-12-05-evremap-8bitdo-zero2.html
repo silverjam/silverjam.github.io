@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.classless.min.css">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta charset="UTF-8">
+      <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+      <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+      <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+      <link rel="manifest" href="/site.webmanifest">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.7.0/build/styles/base16/material-palenight.min.css"><script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.7.0/build/highlight.min.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+      <link rel="alternate" type="application/atom+xml" title="A blog by Jason Mobarak" href="../atom.xml">
+      <title>Using 8BitDo Zero 2 controller as an HTPC media controller</title><style>
+      .hljs {
+        font-family: "Menlo","Consolas","Roboto Mono","Ubuntu Monospace","Noto Mono","Oxygen Mono","Liberation Mono",monospace,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+        font-size: 14px;
+      }
+      :root {
+        --font-size: 17px;
+        --typography-spacing-vertical: 0.75rem;
+        --toc-width: 16rem;
+        --toc-indent-base: 1rem;
+        --toc-indent-step: 0.5rem;
+      }
+      h1, h2, h3, h4 {
+        --typography-spacing-vertical: 1rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 1.5rem;
+        line-height: 1.25;
+      }
+      h3 {
+        font-size: 1.25rem;
+        line-height: 1.3;
+      }
+      h4 {
+        font-size: 1.1rem;
+        line-height: 1.35;
+      }
+      article {
+        margin-top: 1rem !important;
+        padding-top: 1rem !important;
+        margin-bottom: 1rem !important;
+        padding-bottom: 1rem !important;
+      }
+      pre code {
+        padding: 1em !important;
+        font-size: 0.9rem;
+      }
+      code {
+        padding: 0.1rem 0.2rem !important;
+        font-size: 0.9em;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.25rem 0 !important;
+        border-bottom: 1px solid var(--muted-border-color);
+        margin-bottom: 0;
+        --block-spacing-vertical: 0.25rem;
+      }
+      header .logo {
+        font-weight: bold;
+        font-size: 1.2rem;
+        text-decoration: none;
+        color: var(--primary);
+      }
+      header nav {
+        display: flex;
+        gap: 1rem;
+      }
+      header nav a {
+        text-decoration: none;
+        color: var(--color);
+        padding: 0.5rem;
+        border-radius: var(--border-radius);
+        transition: background-color 0.2s;
+      }
+      header nav a:hover {
+        background-color: var(--secondary-focus);
+      }
+      body {
+        margin: 0;
+        padding: 0.5rem;
+      }
+      main {
+        margin-top: 0.5rem;
+      }
+      footer {
+        margin-top: 2rem;
+        padding: 1rem 0;
+        border-top: 1px solid var(--muted-border-color);
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--muted-color);
+      }
+      footer .social-links {
+        margin: 1rem 0;
+      }
+      footer .social-links a {
+        margin: 0 0.5rem;
+        color: var(--muted-color);
+        text-decoration: none;
+        font-size: 1.25rem;
+        transition: color 0.2s;
+      }
+      footer .social-links a:hover {
+        color: var(--primary);
+      }
+      footer .copyright {
+        margin: 0.5rem 0;
+      }
+      footer .license {
+        margin: 0.5rem 0;
+        font-size: 0.8rem;
+      }
+
+      /* Sidebar layout for posts */
+      .post-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) var(--toc-width);
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: start;
+      }
+
+      .post-content {
+        min-width: 0; /* Prevents grid overflow */
+      }
+
+      .post-sidebar {
+        position: sticky;
+        top: 2rem;
+        width: var(--toc-width);
+        max-height: calc(100vh - 3rem);
+        overflow-y: auto;
+        align-self: start;
+      }
+
+      .post-sidebar:empty {
+        display: none;
+      }
+
+      .toc {
+        padding: 0;
+      }
+
+      .toc h3 {
+        margin: 0 0 0.75rem 0;
+        font-size: 1rem;
+        color: var(--color);
+      }
+
+      .toc ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .toc li {
+        margin: 0;
+        padding: 0;
+      }
+
+      .toc a {
+        text-decoration: none;
+        color: var(--muted-color);
+        font-size: 0.875rem;
+        line-height: 1.3;
+        display: block;
+        padding-top: 4px;
+        padding-right: 1rem;
+        padding-bottom: 4px;
+        border-left: 1px solid var(--muted-border-color);
+        transition: color 0.2s;
+      }
+
+      .toc a:hover {
+        color: var(--primary);
+      }
+
+      .toc .toc-h2 {
+        padding-left: var(--toc-indent-base);
+      }
+
+      .toc .toc-h3 {
+        padding-left: calc(var(--toc-indent-base) + var(--toc-indent-step));
+      }
+
+      .toc .toc-h4 {
+        padding-left: calc(var(--toc-indent-base) + (2 * var(--toc-indent-step)));
+      }
+
+      /* Responsive behavior */
+      @media (max-width: 768px) {
+        .post-layout {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+
+        .post-sidebar {
+          position: static;
+          order: -1;
+          width: auto;
+          max-height: none;
+        }
+
+        .toc {
+          margin-bottom: 1rem;
+        }
+      }
+
+      /* Smooth scrolling */
+      html {
+        font-size: 15px;
+        scroll-behavior: smooth;
+      }
+
+      /* Heading anchor styling */
+      h2[id], h3[id], h4[id] {
+        scroll-margin-top: 1rem;
+      }
+    </style></head>
+   <body>
+      <header><a href="../" class="logo">Jason Mobarak - Weblog</a><nav><a href="../about.html"><i class="fas fa-user"></i> About</a><a href="../tags.html"><i class="fas fa-tags"></i> Tags</a><a href="../archive.html"><i class="fas fa-box-archive"></i> Archive</a><a href="../atom.xml"><i class="fas fa-rss"></i> Feed</a><a href="https://github.com/silverjam/silverjam.github.io"><i class="fab fa-github"></i> GitHub</a></nav>
+      </header>
+      <main>
+         <h1>Using 8BitDo Zero 2 controller as an HTPC media controller</h1>
+         <table>
+            <thead>
+               <tr>
+                  <td>Date</td>
+                  <td>2026-12-05</td>
+               </tr>
+            </thead>
+            <tbody>
+               <tr>
+                  <td>Categories</td>
+                  <td><a href="../tags.html#linux">linux</a>, <a href="../tags.html#htpc">htpc</a></td>
+               </tr>
+            </tbody>
+         </table>
+         <div class="post-layout">
+            <div class="post-content">
+               <article>
+                  <p><em>SUMMARY: A brief guide on using evremap to create a media remote control device.</em></p>
+                  <h2 id="the-problem">The Problem</h2>
+                  <p>I have a home theater PC (an Intel NUC) and did not really have a nice way to control media without using the mouse and keyboard.
+                     I did however have an old <a href="https://www.8bitdo.com/zero2/">8BitDo Zero 2</a> -- this device was designed to be game controller, not a media control device and it does not support reprogramming or remapping
+                     it's keys.  In it's "PC" mode it acts as another keymap and sends (seemingly) random keycodes to the computer that I guess
+                     you are intended to just map inside whatever emulator or game software you're using.  This wouldn't work for media control
+                     as you typically want this to be system wide and just use standard <a href="https://wiki.debian.org/Keyboard/MultimediaKeys">multimedia keys</a>.
+                  </p>
+                  <h2 id="the-solution">The Solution</h2>
+                  <p>The solution here was to use a piece of software that was capable of remapping keys (in Wayland) and that was specific to
+                     a particular device.  The <a href="https://wiki.archlinux.org/title/Input_remap_utilities">ArchWiki lists several tools</a> -- I selected <a href="https://github.com/wez/evremap">evremap</a> because it was simple, device specific, and had an easy way to run it automatically with an example systemd service.
+                  </p>
+                  <h2 id="the-config">The Config</h2>
+                  <p>First you need to discovery the name of the device, <code>evremap</code> provides <code>evremap list-devices</code> or you can use  <a href="https://wayland.freedesktop.org/libinput/doc/latest/tools.html">libinput</a>  (via <code>sudo apt install libinput-tools</code>).  This allows you to name the device in the config.
+                  </p>
+                  <p>The config to remap the Zero 2 keys is very simple:</p><pre><code class="language-toml">device_name = "8BitDo Zero 2 gamepad Keyboard"
+
+[[remap]]
+input = ["KEY_G"]
+output = ["KEY_PLAYPAUSE"]
+
+[[remap]]
+input = ["KEY_F"]
+output = ["KEY_FASTFORWARD"]
+
+[[remap]]
+input = ["KEY_E"]
+output = ["KEY_REWIND"]
+
+[[remap]]
+input = ["KEY_C"]
+output = ["KEY_VOLUMEUP"]
+
+[[remap]]
+input = ["KEY_D"]
+output = ["KEY_VOLUMEDOWN"]
+
+[[remap]]
+input = ["KEY_K"]
+output = ["KEY_PAGEDOWN"]
+</code></pre><h2 id="the-complication">The Complication</h2>
+                  <p>This works fine as long as the device is always connected, if the device is not, <code>evremap</code> will exit and the systemd service will eventually be disabled.  The solution here is to just change the systemd service to
+                     wait until the device is conneted:
+                  </p><pre><code class="language-ini">[Service]
+WorkingDirectory=/
+ExecStart=bash -c "while ! find /sys/devices/virtual/misc/uhid -name '0005:2DC8:9018*' | wc -l | grep -v 0 &gt;/dev/null; do sleep 2; done &amp;&amp; /usr/local/bin/evremap remap /etc/evremap.toml -d 0"
+
+Restart=always
+RestartSec=1
+RestartSteps=4
+RestartMaxDelaySec=8s
+
+[Install]
+WantedBy=multi-user.target
+</code></pre><p>There is probably a better way to discover the <code>/sys/devices/virtual/misc/uhid</code> path, but I just did this by trial and error (disconnecting the device and seeing what disappeared from this <code>/sys</code> directory).  The name of the device seems to also be stored in <code>/sys/devices/virtual/misc/uhid/0005:2DC8:9018*/input/input*/name</code>.
+                  </p>
+                  <h2 id="maintenance">Maintenance</h2>
+                  <p>Input key names seem to track Linux input codes:</p>
+                  <ul>
+                     <li>
+                        <p><a href="https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h">https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h</a></p>
+                     </li>
+                  </ul>
+                  <p>Or: <a href="https://www.kernel.org/doc/html/latest/userspace-api/media/rc/rc-tables.html">https://www.kernel.org/doc/html/latest/userspace-api/media/rc/rc-tables.html</a></p>
+                  <h2 id="future-considerations">Future Considerations</h2>
+                  <p>Improvements in the future could include a modification to <code>evremap</code> to allow it to wait for a device to attach instead of just exiting.
+                  </p>
+               </article>
+            </div>
+            <div class="post-sidebar">
+               <div class="toc">
+                  <h3>Table of Contents</h3>
+                  <ul>
+                     <li><a href="#the-problem" class="toc-h2">The Problem</a></li>
+                     <li><a href="#the-solution" class="toc-h2">The Solution</a></li>
+                     <li><a href="#the-config" class="toc-h2">The Config</a></li>
+                     <li><a href="#the-complication" class="toc-h2">The Complication</a></li>
+                     <li><a href="#maintenance" class="toc-h2">Maintenance</a></li>
+                     <li><a href="#future-considerations" class="toc-h2">Future Considerations</a></li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer>
+         <div class="social-links"><a href="https://github.com/silverjam" title="GitHub" aria-label="GitHub" rel="me"><i class="fab fa-github"></i></a><a href="https://hachyderm.io/@silverjam" title="Mastodon" aria-label="Mastodon" rel="me"><i class="fab fa-mastodon"></i></a><a href="https://www.threads.com/@silv3rjam" title="Threads" aria-label="Threads" rel="me"><i class="fa-brands fa-threads"></i></a><a href="https://www.instagram.com/silv3rjam/" title="Instagram" aria-label="Instagram" rel="me"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/in/silverjam" title="LinkedIn" aria-label="LinkedIn" rel="me"><i class="fab fa-linkedin"></i></a></div>
+         <div class="copyright">
+            © 2026 Jason Mobarak
+            
+         </div>
+         <div class="license"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license"><i class="fab fa-creative-commons"></i><i class="fab fa-creative-commons-by"></i><i class="fab fa-creative-commons-sa"></i></a>
+            This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License
+            · <a href="../sitemap.xml">Sitemap</a></div>
+      </footer><script>hljs.highlightAll();</script></body>
+</html>

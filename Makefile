@@ -12,7 +12,7 @@ POSTS_INDEX = $(subst $(_SPACE),$(_SEMI),$(_POSTS_INDEX))
 
 POSTS_HTML = $(POSTS_MD:_posts%.md=posts%.html)
 
-COMRAK_VERSION := 0.52.0
+COMRAK_VERSION := 1.3.0
 SAXON_VERSION := 9.1.0.8J
 BLOG_URL := https://silverjam.github.io
 

@@ -1,13 +1,13 @@
----
-tags:
-  - blog
----
 # Using 8BitDo Zero 2 controller as an HTPC media controller
 
 | Metadata   | Value       |
 | ---------- | ----------- |
 | Date       | 2026-12-05  |
 | Categories | linux, htpc |
+
+---
+
+*SUMMARY: A brief guide on using evremap to create a media remote control device.*
 
 ## The Problem
 
