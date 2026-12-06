@@ -79,8 +79,9 @@ There is probably a better way to discover the `/sys/devices/virtual/misc/uhid` 
 
 Input key names seem to track Linux input codes:
 - <https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h>
+- Or: <https://www.kernel.org/doc/html/latest/userspace-api/media/rc/rc-tables.html>
 
-Or: <https://www.kernel.org/doc/html/latest/userspace-api/media/rc/rc-tables.html>
+The `evremap` tool also provides `evremap list-keys`.
 
 ## Future Considerations
 
