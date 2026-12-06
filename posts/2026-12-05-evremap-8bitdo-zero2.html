@@ -254,18 +254,20 @@
                   <h2 id="the-problem">The Problem</h2>
                   <p>I have a home theater PC (an Intel NUC) and did not really have a nice way to control media without using the mouse and keyboard.
                      I did however have an old <a href="https://www.8bitdo.com/zero2/">8BitDo Zero 2</a> -- this device was designed to be game controller, not a media control device and it does not support reprogramming or remapping
-                     it's keys.  In it's "PC" mode it acts as another keymap and sends (seemingly) random keycodes to the computer that I guess
-                     you are intended to just map inside whatever emulator or game software you're using.  This wouldn't work for media control
-                     as you typically want this to be system wide and just use standard <a href="https://wiki.debian.org/Keyboard/MultimediaKeys">multimedia keys</a>.
+                     it's keys.
+                  </p>
+                  <p>In it's "PC" mode it acts as another keyboard and sends (seemingly) random keycodes to the computer that I guess you are intended
+                     to just map inside whatever emulator or game software you're using.  This wouldn't work for media control as you typically
+                     want this to be system wide and just use standard <a href="https://wiki.debian.org/Keyboard/MultimediaKeys">multimedia keys</a>.
                   </p>
                   <h2 id="the-solution">The Solution</h2>
                   <p>The solution here was to use a piece of software that was capable of remapping keys (in Wayland) and that was specific to
-                     a particular device.  The <a href="https://wiki.archlinux.org/title/Input_remap_utilities">ArchWiki lists several tools</a> -- I selected <a href="https://github.com/wez/evremap">evremap</a> because it was simple, device specific, and had an easy way to run it automatically with an example systemd service.
+                     a particular device.  The Arch Linux Wiki <a href="https://wiki.archlinux.org/title/Input_remap_utilities">lists several tools</a> -- I selected <a href="https://github.com/wez/evremap">evremap</a> because it was simple, device specific, and had an easy way to run it automatically with an example systemd service.
                   </p>
                   <h2 id="the-config">The Config</h2>
-                  <p>First you need to discovery the name of the device, <code>evremap</code> provides <code>evremap list-devices</code> or you can use  <a href="https://wayland.freedesktop.org/libinput/doc/latest/tools.html">libinput</a>  (via <code>sudo apt install libinput-tools</code>).  This allows you to name the device in the config.
+                  <p>First you need to discover the name of the device, <code>evremap</code> provides <code>evremap list-devices</code> or you can use  <a href="https://wayland.freedesktop.org/libinput/doc/latest/tools.html">libinput</a>  (via <code>sudo apt install libinput-tools</code>).  This allows you to name the device in the toml config.
                   </p>
-                  <p>The config to remap the Zero 2 keys is very simple:</p><pre><code class="language-toml">device_name = "8BitDo Zero 2 gamepad Keyboard"
+                  <p>The config to remap the Zero 2 keys is pretty simple:</p><pre><code class="language-toml">device_name = "8BitDo Zero 2 gamepad Keyboard"
 
 [[remap]]
 input = ["KEY_G"]
@@ -290,9 +292,11 @@ output = ["KEY_VOLUMEDOWN"]
 [[remap]]
 input = ["KEY_K"]
 output = ["KEY_PAGEDOWN"]
+
+...
 </code></pre><h2 id="the-complication">The Complication</h2>
-                  <p>This works fine as long as the device is always connected, if the device is not, <code>evremap</code> will exit and the systemd service will eventually be disabled.  The solution here is to just change the systemd service to
-                     wait until the device is conneted:
+                  <p>This works fine as long as the device is always connected, if the device is not, <code>evremap</code> will exit and the systemd service will eventually be disabled (because it will exit immediately when the device is not found).
+                     The obvious solution is to just change the systemd service to wait until the device is connected:
                   </p><pre><code class="language-ini">[Service]
 WorkingDirectory=/
 ExecStart=bash -c "while ! find /sys/devices/virtual/misc/uhid -name '0005:2DC8:9018*' | wc -l | grep -v 0 &gt;/dev/null; do sleep 2; done &amp;&amp; /usr/local/bin/evremap remap /etc/evremap.toml -d 0"

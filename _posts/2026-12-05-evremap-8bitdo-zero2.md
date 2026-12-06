@@ -11,17 +11,19 @@
 
 ## The Problem
 
-I have a home theater PC (an Intel NUC) and did not really have a nice way to control media without using the mouse and keyboard.  I did however have an old [8BitDo Zero 2](https://www.8bitdo.com/zero2/) -- this device was designed to be game controller, not a media control device and it does not support reprogramming or remapping it's keys.  In it's "PC" mode it acts as another keymap and sends (seemingly) random keycodes to the computer that I guess you are intended to just map inside whatever emulator or game software you're using.  This wouldn't work for media control as you typically want this to be system wide and just use standard [multimedia keys](https://wiki.debian.org/Keyboard/MultimediaKeys).
+I have a home theater PC (an Intel NUC) and did not really have a nice way to control media without using the mouse and keyboard.  I did however have an old [8BitDo Zero 2](https://www.8bitdo.com/zero2/) -- this device was designed to be game controller, not a media control device and it does not support reprogramming or remapping it's keys.
+
+In it's "PC" mode it acts as another keyboard and sends (seemingly) random keycodes to the computer that I guess you are intended to just map inside whatever emulator or game software you're using.  This wouldn't work for media control as you typically want this to be system wide and just use standard [multimedia keys](https://wiki.debian.org/Keyboard/MultimediaKeys).
 
 ## The Solution
 
-The solution here was to use a piece of software that was capable of remapping keys (in Wayland) and that was specific to a particular device.  The [ArchWiki lists several tools](https://wiki.archlinux.org/title/Input_remap_utilities) -- I selected [evremap](https://github.com/wez/evremap) because it was simple, device specific, and had an easy way to run it automatically with an example systemd service.
+The solution here was to use a piece of software that was capable of remapping keys (in Wayland) and that was specific to a particular device.  The Arch Linux Wiki [lists several tools](https://wiki.archlinux.org/title/Input_remap_utilities) -- I selected [evremap](https://github.com/wez/evremap) because it was simple, device specific, and had an easy way to run it automatically with an example systemd service.
 
 ## The Config
 
-First you need to discovery the name of the device, `evremap` provides `evremap list-devices` or you can use  [libinput](https://wayland.freedesktop.org/libinput/doc/latest/tools.html)  (via `sudo apt install libinput-tools`).  This allows you to name the device in the config.
+First you need to discover the name of the device, `evremap` provides `evremap list-devices` or you can use  [libinput](https://wayland.freedesktop.org/libinput/doc/latest/tools.html)  (via `sudo apt install libinput-tools`).  This allows you to name the device in the toml config.
 
-The config to remap the Zero 2 keys is very simple:
+The config to remap the Zero 2 keys is pretty simple:
 
 ```toml
 device_name = "8BitDo Zero 2 gamepad Keyboard"
@@ -49,11 +51,13 @@ output = ["KEY_VOLUMEDOWN"]
 [[remap]]
 input = ["KEY_K"]
 output = ["KEY_PAGEDOWN"]
+
+...
 ```
 
 ## The Complication
 
-This works fine as long as the device is always connected, if the device is not, `evremap` will exit and the systemd service will eventually be disabled.  The solution here is to just change the systemd service to wait until the device is conneted:
+This works fine as long as the device is always connected, if the device is not, `evremap` will exit and the systemd service will eventually be disabled (because it will exit immediately when the device is not found).  The obvious solution is to just change the systemd service to wait until the device is connected:
 
 ```ini
 [Service]
@@ -74,9 +78,9 @@ There is probably a better way to discover the `/sys/devices/virtual/misc/uhid` 
 ## Maintenance
 
 Input key names seem to track Linux input codes:
-- https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h
+- <https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h>
 
-Or: https://www.kernel.org/doc/html/latest/userspace-api/media/rc/rc-tables.html
+Or: <https://www.kernel.org/doc/html/latest/userspace-api/media/rc/rc-tables.html>
 
 ## Future Considerations
 
