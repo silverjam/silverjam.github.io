@@ -11,13 +11,13 @@
 
 ## The Problem
 
-I have a home theater PC (an Intel NUC) and did not really have a nice way to control media without using the mouse and keyboard.  I did however have an old [8BitDo Zero 2](https://www.8bitdo.com/zero2/) -- this device was designed to be game controller, not a media control device and it does not support reprogramming or remapping it's keys.
+I have a home theater PC (an Intel NUC) and did not really have a nice way to control media without using the mouse and keyboard.  I did however have an old [8BitDo Zero 2](https://www.8bitdo.com/zero2/) -- this device was designed to be game controller, not a media control device and it does not support reprogramming or remapping its keys.
 
-In it's "PC" mode it acts as another keyboard and sends (seemingly) random keycodes to the computer that I guess you are intended to just map inside whatever emulator or game software you're using.  This wouldn't work for media control as you typically want this to be system wide and just use standard [multimedia keys](https://wiki.debian.org/Keyboard/MultimediaKeys).
+In its "PC" mode it acts as another keyboard and sends (seemingly) random keycodes to the computer that you are (I guess) intended to configure a game emulator to recognize.  This wouldn't work for media control as you typically want this to be system wide and ideally use standard [multimedia keys](https://wiki.debian.org/Keyboard/MultimediaKeys).
 
 ## The Solution
 
-The solution here was to use a piece of software that was capable of remapping keys (in Wayland) and that was specific to a particular device.  The Arch Linux Wiki [lists several tools](https://wiki.archlinux.org/title/Input_remap_utilities) -- I selected [evremap](https://github.com/wez/evremap) because it was simple, device specific, and had an easy way to run it automatically with an example systemd service.
+So the solution here was to use a piece of software that was capable of remapping keys (in Wayland) and that was specific to a particular device.  The Arch Linux Wiki [lists several tools](https://wiki.archlinux.org/title/Input_remap_utilities) -- I selected [evremap](https://github.com/wez/evremap) because it was simple, device specific, and had an easy way to run it automatically with an example systemd service.
 
 ## The Config
 

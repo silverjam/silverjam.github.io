@@ -254,15 +254,15 @@
                   <h2 id="the-problem">The Problem</h2>
                   <p>I have a home theater PC (an Intel NUC) and did not really have a nice way to control media without using the mouse and keyboard.
                      I did however have an old <a href="https://www.8bitdo.com/zero2/">8BitDo Zero 2</a> -- this device was designed to be game controller, not a media control device and it does not support reprogramming or remapping
-                     it's keys.
+                     its keys.
                   </p>
-                  <p>In it's "PC" mode it acts as another keyboard and sends (seemingly) random keycodes to the computer that I guess you are intended
-                     to just map inside whatever emulator or game software you're using.  This wouldn't work for media control as you typically
-                     want this to be system wide and just use standard <a href="https://wiki.debian.org/Keyboard/MultimediaKeys">multimedia keys</a>.
+                  <p>In its "PC" mode it acts as another keyboard and sends (seemingly) random keycodes to the computer that you are (I guess)
+                     intended to configure a game emulator to recognize.  This wouldn't work for media control as you typically want this to be
+                     system wide and ideally use standard <a href="https://wiki.debian.org/Keyboard/MultimediaKeys">multimedia keys</a>.
                   </p>
                   <h2 id="the-solution">The Solution</h2>
-                  <p>The solution here was to use a piece of software that was capable of remapping keys (in Wayland) and that was specific to
-                     a particular device.  The Arch Linux Wiki <a href="https://wiki.archlinux.org/title/Input_remap_utilities">lists several tools</a> -- I selected <a href="https://github.com/wez/evremap">evremap</a> because it was simple, device specific, and had an easy way to run it automatically with an example systemd service.
+                  <p>So the solution here was to use a piece of software that was capable of remapping keys (in Wayland) and that was specific
+                     to a particular device.  The Arch Linux Wiki <a href="https://wiki.archlinux.org/title/Input_remap_utilities">lists several tools</a> -- I selected <a href="https://github.com/wez/evremap">evremap</a> because it was simple, device specific, and had an easy way to run it automatically with an example systemd service.
                   </p>
                   <h2 id="the-config">The Config</h2>
                   <p>First you need to discover the name of the device, <code>evremap</code> provides <code>evremap list-devices</code> or you can use  <a href="https://wayland.freedesktop.org/libinput/doc/latest/tools.html">libinput</a>  (via <code>sudo apt install libinput-tools</code>).  This allows you to name the device in the toml config.
