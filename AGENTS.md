@@ -13,7 +13,7 @@ This is a static blog generator that transforms Markdown posts into HTML using a
 - `make install-deps` - Install comrak v0.41.1 and saxonb-xslt dependencies
 - `make html` - Generate HTML files from existing XML files
 - `make xml` - Convert markdown posts to XML (intermediate format)
-- `make test-render` - Test rendering of single post (2023-07-24.markdown)
+- `make test-render` - Test rendering of single post (2023-07-24.md)
 - `make snapshot` - Create PNG screenshots of all pages using Docker + Chromium
 
 ### Dependency Management
@@ -29,7 +29,7 @@ This is a static blog generator that transforms Markdown posts into HTML using a
 3. **Index Generation**: Processes all XML files to create main index.html page
 
 ### Directory Structure
-- `_posts/` - Markdown source files (YYYY-MM-DD-title.markdown format)
+- `_posts/` - Markdown source files (YYYY-MM-DD-title.md format)
 - `_build/` - Intermediate XML files + CommonMark.dtd symlink
 - `posts/` - Generated HTML files
 - `xsl/` - XSLT templates (head.xsl, post.xsl, index.xsl)
@@ -43,7 +43,7 @@ This is a static blog generator that transforms Markdown posts into HTML using a
 ## Adding New Blog Posts
 
 ### Process
-1. Create `_posts/YYYY-MM-DD-title.markdown` file
+1. Create `_posts/YYYY-MM-DD-title.md` file
 2. Add frontmatter and metadata table (see existing posts for format)
 3. **Critical**: Add new file to `POSTS_MD` variable in Makefile
 4. Run `make all` to regenerate site

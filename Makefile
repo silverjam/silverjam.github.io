@@ -1,16 +1,16 @@
 POSTS_MD := $(shell yq eval '.posts[]' posts.yaml)
 
-POSTS_XML = $(POSTS_MD:_posts%markdown=_build%xml)
+POSTS_XML = $(POSTS_MD:_posts%.md=_build%.xml)
 
 _SEMI := ;
 _EMPTY :=
 _SPACE := $(_EMPTY) $(_EMPTY)
 comma := ,
 
-_POSTS_INDEX = $(POSTS_MD:_posts%markdown=../_build%xml)
+_POSTS_INDEX = $(POSTS_MD:_posts%.md=../_build%.xml)
 POSTS_INDEX = $(subst $(_SPACE),$(_SEMI),$(_POSTS_INDEX))
 
-POSTS_HTML = $(POSTS_MD:_posts%markdown=posts%html)
+POSTS_HTML = $(POSTS_MD:_posts%.md=posts%.html)
 
 COMRAK_VERSION := 0.52.0
 SAXON_VERSION := 9.1.0.8J
@@ -53,7 +53,7 @@ check-comrak-version:
 check-saxon-version:
 	@saxonb-xslt -? 2>&1 | grep "Saxon $(SAXON_VERSION)" > /dev/null || (echo "Wrong saxonb version. Expected $(SAXON_VERSION)" && exit 1)
 
-_build/%.xml: _posts/%.markdown
+_build/%.xml: _posts/%.md
 	comrak --front-matter-delimiter="---" --gfm -t xml -o $@ $^
 
 _build/CommonMark.dtd: $(CM_DTD)
@@ -94,7 +94,7 @@ atom.xml: $(POSTS_XML) | _xsl/atom.xsl
 sitemap.xml: $(POSTS_XML) | _xsl/sitemap.xsl
 	echo "<sitemap/>" | saxonb-xslt -s:- -o:sitemap.xml -xsl:_xsl/sitemap.xsl "baseURL=$(BLOG_URL)/"
 
-TEST_POST_MD := _posts/2023-07-24.markdown
+TEST_POST_MD := _posts/2023-07-24.md
 TEST_POST_XML := _build/2023-07-24.xml
 TEST_POST_HTML := posts/2023-07-24.html
 
@@ -191,7 +191,7 @@ new-post:
 	fi
 	@echo "Creating new blog post..."
 	@NEW_POST_SLUG=$$(echo "$(TITLE)" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-\|-$$//g'); \
-	NEW_POST_FILE="_posts/$(if $(DATE),$(DATE),$(NEW_POST_DATE))-$$NEW_POST_SLUG.markdown"; \
+	NEW_POST_FILE="_posts/$(if $(DATE),$(DATE),$(NEW_POST_DATE))-$$NEW_POST_SLUG.md"; \
 	if [ -f "$$NEW_POST_FILE" ]; then \
 		echo "Error: Post file $$NEW_POST_FILE already exists"; \
 		exit 1; \
@@ -201,17 +201,17 @@ new-post:
 		-e "s/{{DATE}}/$(if $(DATE),$(DATE),$(NEW_POST_DATE))/g" \
 		-e "s/{{TAGS}}/$$FINAL_TAGS/g" \
 		-e "s/{{SUMMARY}}/$(if $(SUMMARY),$(SUMMARY),$(NEW_POST_SUMMARY))/g" \
-		_templates/post-template.markdown > "$$NEW_POST_FILE"; \
+		_templates/post-template.md > "$$NEW_POST_FILE"; \
 	yq eval '.posts = ["'"$$NEW_POST_FILE"'"] + .posts' -i posts.yaml; \
 	echo "Created: $$NEW_POST_FILE"; \
 	echo "Added $$NEW_POST_FILE to posts.yaml (sorted by date)"
 
 # Publish a draft post (remove draft category)
-# Usage: make publish-post POST="filename.markdown" or POST="Post Title"
+# Usage: make publish-post POST="filename.md" or POST="Post Title"
 .PHONY: publish-post
 publish-post:
 	@if [ -z "$(POST)" ]; then \
-		echo "Error: POST is required. Usage: make publish-post POST=\"filename.markdown\" or POST=\"Post Title\""; \
+		echo "Error: POST is required. Usage: make publish-post POST=\"filename.md\" or POST=\"Post Title\""; \
 		exit 1; \
 	fi
 	@echo "Publishing post: $(POST)"
@@ -221,11 +221,11 @@ publish-post:
 		POST_FILE="$(POST)"; \
 	else \
 		POST_SLUG=$$(echo "$(POST)" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-\|-$$//g'); \
-		POST_FILE=$$(find _posts -name "*$$POST_SLUG.markdown" | head -1); \
+		POST_FILE=$$(find _posts -name "*$$POST_SLUG.md" | head -1); \
 		if [ -z "$$POST_FILE" ]; then \
 			echo "Error: Could not find post matching '$(POST)'"; \
 			echo "Available drafts:"; \
-			grep -l "draft" _posts/*.markdown 2>/dev/null | while read file; do \
+			grep -l "draft" _posts/*.md 2>/dev/null | while read file; do \
 				title=$$(grep "^# " "$$file" | head -1 | sed 's/^# //'); \
 				echo "  - $$file: $$title"; \
 			done || echo "  No draft posts found"; \
@@ -251,7 +251,7 @@ publish-post:
 .PHONY: list-drafts
 list-drafts:
 	@echo "Draft posts:"
-	@grep -l "| Categories.*draft" _posts/*.markdown 2>/dev/null | while read file; do \
+	@grep -l "| Categories.*draft" _posts/*.md 2>/dev/null | while read file; do \
 		title=$$(grep "^# " "$$file" | head -1 | sed 's/^# //'); \
 		date=$$(grep "| Date" "$$file" | sed 's/.*| Date[[:space:]]*|[[:space:]]*//' | sed 's/[[:space:]]*|.*//'); \
 		echo "  - $$file: $$title [$$date]"; \
@@ -286,11 +286,11 @@ help-publish-post:
 	@echo "Publish a draft post (remove draft category):"
 	@echo ""
 	@echo "Usage:"
-	@echo "  make publish-post POST=\"filename.markdown\""
+	@echo "  make publish-post POST=\"filename.md\""
 	@echo "  make publish-post POST=\"Post Title\""
 	@echo ""
 	@echo "Examples:"
-	@echo "  make publish-post POST=\"2025-09-20-my-post.markdown\""
+	@echo "  make publish-post POST=\"2025-09-20-my-post.md\""
 	@echo "  make publish-post POST=\"My Post Title\""
 	@echo ""
 	@echo "Related commands:"
